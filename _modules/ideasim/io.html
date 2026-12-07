@@ -291,11 +291,12 @@
         <span class="n">variable_names</span><span class="o">=</span><span class="n">env_data</span><span class="p">[</span><span class="s2">"variable_names"</span><span class="p">],</span>
         <span class="n">initial</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">env_data</span><span class="p">[</span><span class="s2">"initial"</span><span class="p">]),</span>
         <span class="n">exogenous_shocks</span><span class="o">=</span><span class="n">shocks</span><span class="p">,</span>
+        <span class="c1"># save_config writes null for an absent array; null and a missing key both mean None.</span>
         <span class="n">autonomous_decay</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">env_data</span><span class="p">[</span><span class="s2">"autonomous_decay"</span><span class="p">])</span>
-        <span class="k">if</span> <span class="s2">"autonomous_decay"</span> <span class="ow">in</span> <span class="n">env_data</span>
+        <span class="k">if</span> <span class="n">env_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"autonomous_decay"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">policy_influence</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">env_data</span><span class="p">[</span><span class="s2">"policy_influence"</span><span class="p">])</span>
-        <span class="k">if</span> <span class="s2">"policy_influence"</span> <span class="ow">in</span> <span class="n">env_data</span>
+        <span class="k">if</span> <span class="n">env_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"policy_influence"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span>
 
