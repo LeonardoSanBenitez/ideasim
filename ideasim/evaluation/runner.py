@@ -10,6 +10,7 @@ import copy
 import json
 import logging
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -217,6 +218,7 @@ def run_evaluation(
     include_initial_latent: bool = False,
     align_t_start: bool = False,
     fit_dt: float | None = None,
+    free: Sequence[str] | None = None,
 ) -> EvaluationResult:
     """Run a full evaluation: temporal k-fold CV with fitting and validation.
 
@@ -243,6 +245,9 @@ def run_evaluation(
         align_t_start: If True, align t_start to near the first
             observation year for faster fitting.
         fit_dt: If provided, use this coarser dt during fitting for speed.
+        free: Names of the parameters to fit in every fold, as in
+            ``fit_parameters``. ``None`` (the default) fits every parameter
+            the ``include_*`` flags select.
 
     Returns:
         EvaluationResult with per-fold and aggregate metrics.
@@ -266,6 +271,7 @@ def run_evaluation(
         "include_initial_latent": include_initial_latent,
         "align_t_start": align_t_start,
         "fit_dt": fit_dt,
+        "free": None if free is None else list(free),
     }
 
     # Run each fold
@@ -295,6 +301,7 @@ def run_evaluation(
             "include_initial_latent": include_initial_latent,
             "align_t_start": align_t_start,
             "fit_dt": fit_dt,
+            "free": None if free is None else list(free),
             "ideology_names": base_config.ideology_names(),
         },
     )

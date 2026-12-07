@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ideasim.cli.build_parser()` returns the command-line parser without running it.
 - A test runs every Python example in the documentation and parses every
   `ideasim` command line it shows.
+- `run_evaluation(..., free=[...])` passes the free set to every fold's fit.
+- `ideasim.evaluation.ablation`, for ablation studies: `RUNGS` (full,
+  no-latent, no-feedback, no-institutional, replicator), `ablate` returns a
+  changed copy of a configuration, `removed_parameters` and `free_parameters`
+  give the parameters a rung removes and those left to fit, and
+  `persistence_metrics` and `linear_trend_metrics` score two forecasts that
+  simulate nothing on a validation set.
 
 ### Fixed
 
