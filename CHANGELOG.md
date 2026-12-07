@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A configuration saved with `environment.policy_influence` or
+  `environment.autonomous_decay` set to `None` loads back as `None` again; it
+  used to load as a 0-dimensional array that made `simulate` fail.
 - With `align_t_start=True`, the fitted `best_config` keeps the aligned start
   year its initial shares and latent values were fitted at. This changes
   reported training metrics and saved fits made with that option.

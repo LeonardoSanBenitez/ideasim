@@ -207,11 +207,12 @@ def load_config(path: str | Path) -> SimulationConfig:
         variable_names=env_data["variable_names"],
         initial=np.array(env_data["initial"]),
         exogenous_shocks=shocks,
+        # save_config writes null for an absent array; null and a missing key both mean None.
         autonomous_decay=np.array(env_data["autonomous_decay"])
-        if "autonomous_decay" in env_data
+        if env_data.get("autonomous_decay") is not None
         else None,
         policy_influence=np.array(env_data["policy_influence"])
-        if "policy_influence" in env_data
+        if env_data.get("policy_influence") is not None
         else None,
     )
 
